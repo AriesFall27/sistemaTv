@@ -9,7 +9,6 @@
     }
     $conexion->set_charset("utf8");
 
-    // Obtener datos del usuario actual
     $idUsuario = $_SESSION["id"];
     $query = "SELECT * FROM usuarios WHERE id = ?";
     $stmt = $conexion->prepare($query);
@@ -22,15 +21,13 @@
     }
 
     $usuario = $result->fetch_assoc();
-    $stmt->close(); // Cerrar el statement inicial
+    $stmt->close();
 
-    // Procesar actualización de perfil
     $mensaje = "";
-    $tipoMensaje = ""; // success o error
+    $tipoMensaje = "";
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
-        // Procesar cambio de contraseña
         if (!empty($_POST["nuevaPassword"])) {
             $nuevaPassword = trim($_POST["nuevaPassword"]);
             $confirmarPassword = trim($_POST["confirmarPassword"]);
@@ -61,38 +58,30 @@
             }
         }
         
-        // Procesar cambio de foto
         if (!empty($_FILES["nuevaFoto"]["name"])) {
             $fotoActual = $usuario["foto"];
             
-            // Validar archivo
             $archivo = $_FILES["nuevaFoto"];
             $tipoPermitido = ["image/jpeg", "image/png", "image/jpg"];
-            $tamañoMaximo = 2 * 1024 * 1024; // 2MB
+            $tamañoMaximo = 2 * 1024 * 1024;
             
             if (in_array($archivo["type"], $tipoPermitido)) {
                 if ($archivo["size"] <= $tamañoMaximo) {
-                    // Crear directorio si no existe
                     $directorio = "vistas/img/usuarios/" . $usuario["usuario"] . "/";
                     if (!file_exists($directorio)) {
                         mkdir($directorio, 0755, true);
                     }
-                    
-                    // Generar nombre único
+
                     $nombreImagen = md5(uniqid(rand(), true)) . ".png";
                     $rutaCompleta = $directorio . $nombreImagen;
                     
-                    // Mover archivo
                     if (move_uploaded_file($archivo["tmp_name"], $rutaCompleta)) {
-                        // Eliminar foto anterior si no es la default
                         if ($fotoActual != "vistas/img/usuarios/default/anonymous.png" && file_exists("" . $fotoActual)) {
                             unlink("" . $fotoActual);
                         }
-                        
-                        // Ruta para guardar en BD (sin el ../ inicial)
+
                         $rutaBD = "vistas/img/usuarios/" . $usuario["usuario"] . "/" . $nombreImagen;
                         
-                        // Actualizar en base de datos
                         $updateQuery = "UPDATE usuarios SET foto = ? WHERE id = ?";
                         $updateStmt = $conexion->prepare($updateQuery);
                         $updateStmt->bind_param("si", $rutaBD, $idUsuario);
@@ -100,7 +89,7 @@
                         if ($updateStmt->execute()) {
                             $mensaje = $mensaje ? $mensaje . " y foto actualizada" : "Foto actualizada correctamente";
                             $tipoMensaje = "success";
-                            $usuario["foto"] = $rutaBD; // Actualizar localmente
+                            $usuario["foto"] = $rutaBD;
                         } else {
                             $mensaje = "Error al actualizar la foto en la base de datos";
                             $tipoMensaje = "error";
@@ -120,7 +109,6 @@
             }
         }
         
-        // Recargar datos del usuario si hubo cambios
         if ($tipoMensaje == "success") {
             $reloadQuery = "SELECT * FROM usuarios WHERE id = ?";
             $reloadStmt = $conexion->prepare($reloadQuery);
@@ -248,13 +236,6 @@
                         </span>
                     </div>
                 </div>
-                
-                <div class="info-item">
-                    <div class="info-label">Último acceso</div>
-                    <div class="info-value">
-                        <?php echo $usuario['ultimo_login'] == '0000-00-00 00:00:00' ? 'Nunca' : date('d/m/Y H:i', strtotime($usuario['ultimo_login'])); ?>
-                    </div>
-                </div>
             </div>
 
             <!-- Formulario para cambiar foto -->
@@ -321,12 +302,10 @@
     </div>
 </div>
 
-<!-- jQuery (opcional, para mejoras UX) -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
     $(document).ready(function() {
-        // Previsualización de imagen
         $('#nuevaFoto').change(function() {
             var file = this.files[0];
             if (file) {
@@ -361,8 +340,8 @@
         $('#formFoto').submit(function(e) {
             var fileInput = $('#nuevaFoto')[0];
             if (fileInput.files.length > 0) {
-                var fileSize = fileInput.files[0].size; // en bytes
-                var maxSize = 2 * 1024 * 1024; // 2MB
+                var fileSize = fileInput.files[0].size;
+                var maxSize = 2 * 1024 * 1024;
                 
                 if (fileSize > maxSize) {
                     e.preventDefault();

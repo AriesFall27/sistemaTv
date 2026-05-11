@@ -42,11 +42,11 @@
 						>
 						<div class="avatar-sm">
 							<?php
-							if ($_SESSION["foto"] != "") {
-								echo '<img src="' . $_SESSION["foto"] . '" alt="..." class="avatar-img rounded-circle">';
-							} else {
-								echo '<img src="vistas/img/usuarios/default/191.png" alt="..." class="avatar-img rounded-circle">';
-							}
+								if ($_SESSION["foto"] != "") {
+									echo '<img src="' . $_SESSION["foto"] . '" alt="..." class="avatar-img rounded-circle">';
+								} else {
+									echo '<img src="vistas/img/usuarios/default/191.png" alt="..." class="avatar-img rounded-circle">';
+								}
 							?>
 						</div>
 						<span class="profile-username">
@@ -60,11 +60,11 @@
 							<div class="user-box">
 								<div class="avatar-lg">
 									<?php
-									if ($_SESSION["foto"] != "") {
-										echo '<img src="' . $_SESSION["foto"] . '" alt="image profile" class="avatar-img rounded">';
-									} else {
-										echo '<img src="vistas/img/usuarios/default/191.png" alt="image profile" class="avatar-img rounded">';
-									}
+										if ($_SESSION["foto"] != "") {
+											echo '<img src="' . $_SESSION["foto"] . '" alt="image profile" class="avatar-img rounded">';
+										} else {
+											echo '<img src="vistas/img/usuarios/default/191.png" alt="image profile" class="avatar-img rounded">';
+										}
 									?>
 								</div>
 								<div class="u-text">
@@ -79,11 +79,7 @@
 							</li>
 							<li>
 							<div class="dropdown-divider"></div>
-							<!--
-							<a class="dropdown-item" href="#">Account Setting</a>
-							<div class="dropdown-divider"></div>
-							-->
-							<a class="dropdown-item" href="index.php?ruta=logout">Logout</a>
+							<a class="dropdown-item" href="index.php?ruta=logout">Cerrar sesión</a>
 							</li>
 						</div>
 						</ul>
@@ -91,5 +87,4 @@
 				</ul>
 			</div>
 		</nav>
-	<!-- End Navbar -->
 </div>

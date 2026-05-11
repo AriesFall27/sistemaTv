@@ -29,48 +29,46 @@
 	</div>
 	<div class="sidebar-wrapper scrollbar scrollbar-inner">
 		<div class="sidebar-content">
-		<ul class="nav nav-secondary">
-			<li class="nav-item active">
-				<a data-bs-toggle="collapse" href="#dashboard" class="collapsed" aria-expanded="false">
-					<i class="fas fa-home"></i>
-					<p>Dashboard</p>
-					<span class="caret"></span>
-				</a>
-				<div class="collapse" id="dashboard">
-					<ul class="nav nav-collapse">
-						<?php
-							if ($_SESSION["perfil"] == "Administrador") {
-								echo '
-									<li>
-										<a href="index.php?ruta=usuarios">
-										<span class="sub-item">Usuarios</span>
-										</a>
-									</li>
-								';
-							}
-							if ($_SESSION["perfil"] == "Administrador" || $_SESSION["perfil"] == "Usuario") {
-								echo '
-									<li>
-										<a href="index.php?ruta=televisiones">
-										<span class="sub-item">Pantallas</span>
-										</a>
-									</li>
-								';
-							}
-							if ($_SESSION["perfil"] == "Administrador" || $_SESSION["perfil"] == "Usuario") {
-								echo '
-									<li>
-										<a href="logout.php">
-										<span class="sub-item">Reproductor de Videos</span>
-										</a>
-									</li>
-								';
-							}
-						?>
-					</ul>
-				</div>
-			</li>
-		</ul>
+			<ul class="nav nav-secondary">
+				<?php
+					$rutaActual = $_GET["ruta"] ?? "televisiones";
+
+					if ($_SESSION["perfil"] == "Administrador") {
+						$active = ($rutaActual == "usuarios") ? "active" : "";
+						echo '
+							<li class="nav-item '.$active.'">
+								<a href="index.php?ruta=usuarios">
+									<i class="fas fa-users"></i>
+									<p>Usuarios</p>
+								</a>
+							</li>
+						';
+					}
+
+					if ($_SESSION["perfil"] == "Administrador" || $_SESSION["perfil"] == "Usuario") {
+
+						$active = ($rutaActual == "televisiones") ? "active" : "";
+						echo '
+							<li class="nav-item '.$active.'">
+								<a href="index.php?ruta=televisiones">
+									<i class="fas fa-tv"></i>
+									<p>Pantallas</p>
+								</a>
+							</li>
+						';
+
+						$active = ($rutaActual == "reproductor") ? "active" : "";
+						echo '
+							<li class="nav-item '.$active.'">
+								<a href="logout.php">
+									<i class="fas fa-play-circle"></i>
+									<p>Reproductor Multimedia</p>
+								</a>
+							</li>
+						';
+					}
+				?>
+			</ul>
 		</div>
 	</div>
 </div>

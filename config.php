@@ -1,3 +1,3 @@
 <?php
-    define('DB_PASS', 'REYF0rm@+1');
+    define('DB_PASS', '');
 ?>
